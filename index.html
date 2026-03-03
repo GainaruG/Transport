@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ro">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transport Camioane — Cu/Fără Manipulator</title>
+    <meta name="description"
+        content="Transport cu camion cu manipulator sau fără manipulator. Comenzi salvate, calcul preț în MDL." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a class="brand" href="#">
+                <span class="brand__mark" aria-hidden="true">TC</span>
+                <span class="brand__text">Transport Camioane</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#camioane">Camioane</a>
+                <a href="#pret">Calculator/Comandă</a>
+                <a class="btn btn--sm" href="#contact">Contact</a>
+                <a class="nav__admin" href="/admin" target="_blank" rel="noopener">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero__grid">
+                <div class="hero__copy">
+                    <p class="badge">MD • Rapid • Sigur</p>
+                    <h1>Camioane <span class="accent">cu manipulator</span> și <span class="accent">fără
+                            manipulator</span></h1>
+                    <p class="lead">
+                        Transport materiale, paleti, metal, lemn. Estimare și comandă în <strong>lei MDL</strong>.
+                    </p>
+                    <div class="hero__cta">
+                        <a class="btn" href="#pret">Trimite comanda</a>
+                        <a class="btn btn--ghost" href="#camioane">Vezi camioane</a>
+                    </div>
+
+                    <div class="stats" role="list">
+                        <div class="stat" role="listitem">
+                            <div class="stat__value">Cu</div>
+                            <div class="stat__label">Manipulator</div>
+                        </div>
+                        <div class="stat" role="listitem">
+                            <div class="stat__value">Fără</div>
+                            <div class="stat__label">Manipulator</div>
+                        </div>
+                        <div class="stat" role="listitem">
+                            <div class="stat__value">MDL</div>
+                            <div class="stat__label">Calcul + salvare</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__card" aria-label="Camioane">
+                    <div class="tabs">
+                        <button class="tab is-active" data-tab="manip" type="button">Cu manipulator</button>
+                        <button class="tab" data-tab="fara" type="button">Fără manipulator</button>
+                    </div>
+
+                    <div class="hero__image hero__image--manip" id="imgManip" role="img"
+                        aria-label="Camion cu manipulator"></div>
+                    <div class="hero__image hero__image--fara is-hidden" id="imgFara" role="img"
+                        aria-label="Camion fără manipulator"></div>
+
+                    <div class="hero__floating">
+                        <div class="chip"><span class="dot"></span> Disponibil azi • Chișinău + raioane</div>
+                        <div class="mini">
+                            <div class="mini__title">Tipuri lucrări</div>
+                            <div class="mini__meta">Încărcare/descărcare • Ridicare • Livrare</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__glow" aria-hidden="true"></div>
+        </section>
+
+        <section class="section" id="camioane">
+            <div class="container">
+                <div class="section__head">
+                    <h2>Camioane (ca în exemplele tale)</h2>
+                    <p>Alege opțiunea potrivită: cu manipulator (macara) sau platformă fără manipulator.</p>
+                </div>
+
+                <div class="cards">
+                    <article class="card">
+                        <h3>Camion cu manipulator</h3>
+                        <p>Ideal când ai nevoie de ridicare/descărcare fără macara separată.</p>
+                        <ul class="list">
+                            <li>Încărcare/descărcare la adresă</li>
+                            <li>Cost: km + ore manipulator</li>
+                            <li>Potrivit: paleti, materiale, metal</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Camion fără manipulator</h3>
+                        <p>Transport simplu cu platformă. Varianta mai economică.</p>
+                        <ul class="list">
+                            <li>Cost: km (și opțional tonaj)</li>
+                            <li>Încărcare/descărcare de client</li>
+                            <li>Potrivit: marfă generală</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Comenzi rapide</h3>
+                        <p>Completezi formularul și comanda se salvează automat.</p>
+                        <ul class="list">
+                            <li>Primești ID comandă</li>
+                            <li>Listă comenzi în /admin</li>
+                            <li>Preț estimat în MDL</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="pret">
+            <div class="container split">
+                <div>
+                    <h2>Calculator + Comandă (MDL)</h2>
+                    <p class="lead">Introdu datele și trimite comanda. Se salvează în `orders.json`.</p>
+
+                    <div class="ticks">
+                        <div class="tick">✅ Monedă: <strong>MDL</strong></div>
+                        <div class="tick">✅ Cu / fără manipulator</div>
+                        <div class="tick">✅ Salvare comenzi + pagină admin</div>
+                    </div>
+                </div>
+
+                <aside class="panel">
+                    <form id="priceForm" class="form" autocomplete="off">
+                        <label>
+                            Tip camion
+                            <select name="truckType" id="truckType" required>
+                                <option value="fara">Fără manipulator</option>
+                                <option value="manip">Cu manipulator</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Distanță (km)
+                            <input type="number" min="1" step="1" name="km" placeholder="ex: 25" required />
+                        </label>
+
+                        <label>
+                            Tonaj (t) — opțional
+                            <input type="number" min="0" step="0.1" name="tons" placeholder="ex: 3.5" />
+                        </label>
+
+                        <div id="manipFields" class="is-hidden">
+                            <label>
+                                Ore manipulator (h)
+                                <input type="number" min="0" step="0.5" name="manipHours" placeholder="ex: 1.5" />
+                            </label>
+                            <label>
+                                Număr ridicări (opțional)
+                                <input type="number" min="0" step="1" name="lifts" placeholder="ex: 2" />
+                            </label>
+                        </div>
+
+                        <hr class="sep" />
+
+                        <label>
+                            Nume
+                            <input name="customerName" placeholder="ex: Ion" required />
+                        </label>
+
+                        <label>
+                            Telefon
+                            <input name="customerPhone" placeholder="+373..." required />
+                        </label>
+
+                        <label>
+                            Adresa încărcare (A)
+                            <input name="fromAddress" placeholder="ex: Chișinău, str..." required />
+                        </label>
+
+                        <label>
+                            Adresa descărcare (B)
+                            <input name="toAddress" placeholder="ex: Orhei, str..." required />
+                        </label>
+
+                        <label>
+                            Data / ora (opțional)
+                            <input name="when" placeholder="ex: 2026-03-05 10:00" />
+                        </label>
+
+                        <button class="btn btn--block" type="submit">Trimite comanda</button>
+                        <div class="result" id="priceResult" aria-live="polite"></div>
+                        <p class="muted small">Estimare orientativă. Prețul final depinde de rută și timp.</p>
+                    </form>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="container contact__grid">
+                <div>
+                    <h2>Contact</h2>
+                    <p class="lead">Ai întrebări? Sună sau scrie.</p>
+                    <div class="contact__info">
+                        <div><strong>Telefon:</strong> +373 00 000 000</div>
+                        <div><strong>Email:</strong> contact@exemplu.md</div>
+                        <div><strong>Oraș:</strong> Chișinău</div>
+                    </div>
+                </div>
+
+                <form class="panel form" id="contactForm">
+                    <label>
+                        Nume
+                        <input name="name" required />
+                    </label>
+                    <label>
+                        Telefon
+                        <input name="phone" required />
+                    </label>
+                    <label>
+                        Mesaj
+                        <textarea name="message" rows="5" placeholder="Tip camion, ruta, km, tonaj, când..."
+                            required></textarea>
+                    </label>
+                    <button class="btn btn--block" type="submit">Trimite</button>
+                    <div class="result" id="contactResult" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container footer__inner">
+                <p class="muted">© <span id="year"></span> Transport Camioane. MDL.</p>
+                <div class="footer__right">
+                    <a href="#pret">Calculator</a>
+                    <a href="#contact">Contact</a>
+                    <a href="/admin" target="_blank" rel="noopener">Admin</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
